@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yexdiptis-beckie.github.io/sitehome-i-game-com-cn/sitemap.xml

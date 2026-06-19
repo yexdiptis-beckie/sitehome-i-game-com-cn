@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>爱游戏 · 信息卡片介绍页</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f5f9fc;
+      color: #1f2c33;
+      line-height: 1.6;
+    }
+
+    .wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* 主视觉（hero）网格卡片风格 */
+    .hero {
+      background: linear-gradient(145deg, #e8f3f0 0%, #d4eae6 100%);
+      border-radius: 2rem;
+      padding: 3rem 2rem 3.5rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 12px 28px rgba(30, 75, 70, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      background: rgba(0, 150, 130, 0.04);
+      border-radius: 50%;
+      top: -60px;
+      right: -50px;
+      pointer-events: none;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 600;
+      color: #045f54;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero .sub {
+      font-size: 1.2rem;
+      color: #2f5e55;
+      max-width: 650px;
+      margin-bottom: 1.4rem;
+      font-weight: 400;
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(2px);
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: #1e4a42;
+      max-width: 720px;
+    }
+
+    /* 网格卡片区 */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+      margin: 3rem 0 2.8rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 1.8rem;
+      padding: 1.8rem 1.6rem 2rem;
+      box-shadow: 0 6px 18px rgba(0, 80, 70, 0.04);
+      transition: transform 0.2s, box-shadow 0.25s;
+      border: 1px solid #dbeae7;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(20, 95, 85, 0.08);
+      border-color: #b5d5cf;
+    }
+
+    .card-icon {
+      display: inline-flex;
+      width: 46px;
+      height: 46px;
+      background: #d9efe9;
+      border-radius: 18px;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+      color: #036b5c;
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #074e44;
+      margin-bottom: 0.6rem;
+    }
+
+    .card p, .card li {
+      font-size: 0.98rem;
+      color: #2c4b44;
+    }
+
+    .card ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 0.5rem;
+    }
+
+    .card ul li {
+      padding: 0.2rem 0;
+      display: flex;
+      align-items: baseline;
+      gap: 0.4rem;
+    }
+
+    .card ul li::before {
+      content: '·';
+      color: #1f9a86;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .highlight {
+      background: #e3f3ef;
+      border-radius: 0.3rem;
+      padding: 0 0.2rem;
+      color: #045f4a;
+    }
+
+    /* 自然链接段落 */
+    .link-section {
+      background: #ffffff;
+      border-radius: 2rem;
+      padding: 2rem 2.2rem;
+      margin: 2.2rem 0 2rem;
+      box-shadow: 0 6px 14px rgba(0, 70, 60, 0.03);
+      border: 1px solid #d2e4df;
+    }
+
+    .link-section p {
+      font-size: 1.04rem;
+      margin-bottom: 0.8rem;
+      color: #1e3d37;
+    }
+
+    .link-section a {
+      color: #036b5b;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .link-section a:hover {
+      border-bottom-color: #036b5b;
+    }
+
+    .faq-mini {
+      margin: 2.5rem 0 1.8rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .faq-item {
+      background: #f3faf8;
+      border-radius: 1.4rem;
+      padding: 1.2rem 1.4rem;
+      border-left: 5px solid #3aaf9a;
+    }
+
+    .faq-item strong {
+      display: block;
+      font-size: 1rem;
+      color: #066456;
+      margin-bottom: 0.25rem;
+    }
+
+    .faq-item span {
+      font-size: 0.95rem;
+      color: #2a5b50;
+    }
+
+    .footnote {
+      border-top: 1px solid #d3e4df;
+      padding-top: 1.6rem;
+      margin-top: 1.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.8rem;
+      color: #3b6a60;
+      font-size: 0.95rem;
+    }
+
+    .footnote a {
+      color: #036b5b;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footnote a:hover {
+      text-decoration: underline;
+    }
+
+    /* 响应式细节 */
+    @media (max-width: 680px) {
+      .wrapper {
+        padding: 1.2rem 1rem;
+      }
+      .hero {
+        padding: 2rem 1.2rem 2.5rem;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero .sub {
+        font-size: 1rem;
+      }
+      .grid-cards {
+        gap: 1.2rem;
+      }
+      .card {
+        padding: 1.4rem;
+      }
+      .link-section {
+        padding: 1.6rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 1.7rem;
+      }
+      .faq-mini {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- hero / 主视觉 -->
+    <div class="hero">
+      <h1>爱游戏 · 日常查询与延伸</h1>
+      <div class="sub">🧩 对照 · 索引 · 轻阅读</div>
+      <p>围绕游戏资讯、版本记录、背景设定以及玩家社区的碎片信息，提供一种更安静的检索方式。不鼓吹、不浮夸，只做平实的资料锚点。</p>
+    </div>
+
+    <!-- 用途卡片区域 三张 -->
+    <div class="grid-cards">
+      <div class="card">
+        <div class="card-icon">📋</div>
+        <h3>快速对照</h3>
+        <p>遇到陌生的游戏术语、版本号差异或平台限制？可以用 <span class="highlight">爱游戏</span> 的信息卡片做横向比对，节省反复搜索的时间。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔍</div>
+        <h3>延伸阅读</h3>
+        <p>每一款游戏背后都有开发故事、更新履历与文化梗。从基础词条延伸到社区讨论，帮助玩家建立更立体的认知。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🧩</div>
+        <h3>轻量归档</h3>
+        <p>不堆砌数据，只摘取关键节点。适合希望在碎片时间里快速了解游戏脉络的读者，也适合查找某个设定或版本特征。</p>
+      </div>
+    </div>
+
+    <!-- 适合人群 简略卡片（也可看作特点补充） -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.2rem; margin: 0.5rem 0 2.2rem;">
+      <div style="background: #ecf6f2; border-radius: 1.5rem; padding: 1.2rem 1rem; border: 1px solid #cde1da;">
+        <strong style="color: #075f51;">🎮 新玩家</strong>
+        <p style="font-size: 0.95rem; margin-top: 0.3rem;">快速了解游戏背景与常用说法</p>
+      </div>
+      <div style="background: #ecf6f2; border-radius: 1.5rem; padding: 1.2rem 1rem; border: 1px solid #cde1da;">
+        <strong style="color: #075f51;">📚 考据爱好者</strong>
+        <p style="font-size: 0.95rem; margin-top: 0.3rem;">对照版本、设定及更新节点</p>
+      </div>
+      <div style="background: #ecf6f2; border-radius: 1.5rem; padding: 1.2rem 1rem; border: 1px solid #cde1da;">
+        <strong style="color: #075f51;">🗂️ 休闲查阅者</strong>
+        <p style="font-size: 0.95rem; margin-top: 0.3rem;">不深入社区，只取关键信息</p>
+      </div>
+    </div>
+
+    <!-- 自然链接段落（核心：必须包含“爱游戏”可点击文字，且连接词自然） -->
+    <div class="link-section">
+      <p>如果你平时习惯通过知识库或社区维基来确认游戏细节，可以试试将 <a href="https://sitehome-i-game.com.cn">爱游戏</a> 作为一个补充的参考源。它的信息卡片更侧重常见问题与版本脉络，适合在查询某个专有名词或游戏梗时顺手浏览。</p>
+      <p>另外，许多玩家在讨论版本差异或平台独占内容时，也会引用 <a href="https://sitehome-i-game.com.cn">爱游戏</a> 中整理的对照表。这种轻量的呈现方式让信息获取变得更直接，不必在冗长的帖子里翻找。</p>
+      <p style="margin-bottom: 0;">当然，任何资料站都无法覆盖全部细节，建议结合官方公告、论坛以及实际体验来形成自己的判断。保持开放，适度参考，才是舒适的查阅习惯。</p>
+    </div>
+
+    <!-- FAQ 摘要风格 -->
+    <div class="faq-mini">
+      <div class="faq-item">
+        <strong>❓ 信息更新频率？</strong>
+        <span>主要版本、重大更新或新游上线后会周期性修订，不追求实时刷屏。</span>
+      </div>
+      <div class="faq-item">
+        <strong>❓ 是否收录手游、单机、主机？</strong>
+        <span>均覆盖，以主流作品和经典系列为主，独立游戏视社区关注度收录。</span>
+      </div>
+      <div class="faq-item">
+        <strong>❓ 可以贡献或纠错吗？</strong>
+        <span>目前不开放直接编辑，但可通过页面反馈渠道提交建议，会定期核对。</span>
+      </div>
+    </div>
+
+    <!-- 底部与额外提示 -->
+    <div class="footnote">
+      <span>保持温和 · 不夸大 · 只做信息卡片</span>
+      <span>内容仅供参考 · <a href="https://sitehome-i-game.com.cn">爱游戏</a> 可作为延伸阅读起点</span>
+    </div>
+  </div>
+</body>
+</html>
