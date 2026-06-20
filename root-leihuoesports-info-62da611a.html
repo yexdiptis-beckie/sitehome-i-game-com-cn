@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>雷火电竞 · 简明指南</title>
+    <style>
+        /* 极简留白 · 窄正文 · 清晰层次 */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background: #faf9f6;
+            color: #2a2a2a;
+            line-height: 1.7;
+            letter-spacing: 0.02em;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 3.2rem 1.5rem 5rem;
+        }
+
+        /* ---- 导航 ---- */
+        .nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 1.8rem;
+            background: #ffffff;
+            border-bottom: 1px solid #eae7e2;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(2px);
+        }
+
+        .nav-brand {
+            font-weight: 500;
+            font-size: 1.1rem;
+            color: #1f1f1f;
+            letter-spacing: 0.3px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4a4a4a;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .nav-links a:hover {
+            border-bottom-color: #9a8e7c;
+        }
+
+        /* ---- 正文窄区 ---- */
+        h1 {
+            font-weight: 500;
+            font-size: 2rem;
+            margin: 2.4rem 0 1.2rem;
+            color: #1e1e1e;
+            letter-spacing: -0.01em;
+        }
+
+        h2 {
+            font-weight: 500;
+            font-size: 1.35rem;
+            margin: 2.8rem 0 1rem;
+            border-left: 3px solid #cbc0b1;
+            padding-left: 0.9rem;
+            color: #272727;
+        }
+
+        h3 {
+            font-weight: 500;
+            font-size: 1.1rem;
+            margin: 1.8rem 0 0.6rem;
+            color: #363636;
+        }
+
+        p {
+            margin: 0 0 1.2rem;
+            color: #3b3b3b;
+        }
+
+        a {
+            color: #5a4d3c;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1px;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: #8b7a64;
+        }
+
+        .link-plain {
+            text-decoration: none;
+            border-bottom: 1px dotted #a89d8d;
+        }
+
+        /* ---- 场景卡片 (三个模块) ---- */
+        .scene-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.4rem;
+            margin: 2.2rem 0 2.8rem;
+        }
+
+        .scene-card {
+            background: #ffffff;
+            padding: 1.6rem 1.8rem;
+            border-radius: 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+            border: 1px solid #ece8e2;
+            transition: box-shadow 0.2s;
+        }
+
+        .scene-card:hover {
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+
+        .scene-card h3 {
+            margin-top: 0;
+        }
+
+        .scene-card p {
+            margin-bottom: 0.2rem;
+            font-size: 0.95rem;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+            color: #7a6e5e;
+            background: #f1ede7;
+            padding: 0.2rem 0.8rem;
+            margin: 0.5rem 0 0.3rem;
+            border-radius: 20px;
+        }
+
+        /* ---- 说明 / FAQ 摘要 ---- */
+        .faq-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid #ece7e0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+            color: #2c2c2c;
+        }
+
+        .faq-answer {
+            font-size: 0.95rem;
+            color: #545454;
+        }
+
+        .divider-light {
+            height: 1px;
+            background: #e7e2da;
+            margin: 2.6rem 0 1.8rem;
+        }
+
+        .footnote {
+            margin-top: 3.5rem;
+            font-size: 0.85rem;
+            color: #7d7569;
+            border-top: 1px solid #e3ddd4;
+            padding-top: 1.5rem;
+        }
+
+        /* ---- 响应式 ---- */
+        @media (max-width: 540px) {
+            .container {
+                padding: 2rem 1.2rem 3.5rem;
+            }
+
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            .nav-header {
+                padding: 0.9rem 1.2rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.8rem;
+            }
+
+            .scene-card {
+                padding: 1.2rem 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 顶部导航 -->
+    <nav class="nav-header">
+        <span class="nav-brand">雷火电竞</span>
+        <div class="nav-links">
+            <a href="#intro">概述</a>
+            <a href="#scenes">场景</a>
+            <a href="#faq">常见</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- 核心介绍 (hero / 概述) -->
+        <h1 id="intro">简明指南 · 访问与理解</h1>
+
+        <p>
+            本页旨在提供关于平台的基础说明与使用提示。如果你希望了解更完整的服务内容，可直接访问 
+            <a href="https://root-leihuoesports.com">雷火电竞</a> 
+            查看最新信息。以下从访问准备、核心模块和常见疑问三个角度展开，帮助你在使用前建立一个清晰的认知框架。
+        </p>
+
+        <p>
+            网络服务本身在不断迭代，本文所描述的内容仅作为静态参考。实际功能与规则请以站点内公示为准，建议定期留意公告区域。
+        </p>
+
+        <div class="divider-light"></div>
+
+        <!-- 三个场景模块 -->
+        <h2 id="scenes">常见使用场景</h2>
+
+        <div class="scene-grid">
+
+            <div class="scene-card">
+                <span class="tag">场景 A</span>
+                <h3>信息查阅与赛事浏览</h3>
+                <p>多数用户首次访问是为了浏览赛事列表、查看历史数据或了解赛程。站内提供分类筛选与详情页，建议优先使用侧栏导航定位目标板块。初次使用可先花几分钟熟悉页面布局，能显著提升后续效率。</p>
+            </div>
+
+            <div class="scene-card">
+                <span class="tag">场景 B</span>
+                <h3>规则说明与条款确认</h3>
+                <p>参与任何活动前，核对相关规则、结算方式与限制条款是必要的步骤。平台通常将详细说明放在对应模块的底部或独立页面，内容较长时建议使用页面内搜索（Ctrl+F）定位关键条目。</p>
+            </div>
+
+            <div class="scene-card">
+                <span class="tag">场景 C</span>
+                <h3>账号管理与基础设置</h3>
+                <p>个人中心提供资料修改、安全设置与历史记录。如果遇到邮箱验证、密码更新或通知偏好调整，可以前往「账户」区域完成。建议定期检查安全设置，并确保联系方式有效。</p>
+            </div>
+
+        </div>
+
+        <!-- 常见说明 (FAQ 摘要) -->
+        <h2 id="faq">常见说明摘要</h2>
+
+        <div class="faq-item">
+            <div class="faq-question">关于访问稳定性</div>
+            <div class="faq-answer">
+                推荐使用主流浏览器（Chrome、Edge、Safari 较新版本），并保持网络环境通畅。部分地域可能存在访问波动，可尝试切换 DNS 或使用备用地址。如遇长时间无法加载，可稍后重试。
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">内容更新频率</div>
+            <div class="faq-answer">
+                赛事数据、活动规则及页面内容会按运营节奏更新。建议关注站内通知栏或公告板块，避免依赖第三方转载信息。本介绍页不保证与实际功能完全同步。
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">个人信息与隐私</div>
+            <div class="faq-answer">
+                平台会依据隐私政策处理用户数据。注册时可阅读相关条款，了解数据收集范围与用途。如对权限有疑问，可通过页面底部联系方式进行咨询。
+            </div>
+        </div>
+
+        <!-- 额外提示段落，自然嵌入链接 -->
+        <div class="divider-light"></div>
+
+        <p>
+            如果你希望直接进入主站探索，可前往 
+            <a href="https://root-leihuoesports.com">雷火电竞</a> 
+            并从导航栏开始。建议首次访问时先阅读「帮助」或「常见问题」区域，那里汇集了最常被问到的操作指引与政策说明。
+        </p>
+
+        <p>
+            本页内容仅作为概念性介绍，所有具体规则、条款及服务状态均以 
+            <a href="https://root-leihuoesports.com">雷火电竞</a> 
+            官网实时页面为准。使用前请自行核实最新信息。
+        </p>
+
+        <div class="footnote">
+            <span>页面方向：轻量导航式 · 极简留白 · 内容仅供参考</span>
+            <br>
+            <span style="opacity: 0.5;">—— 简明访问指南 · 2025</span>
+        </div>
+
+    </div>
+
+</body>
+</html>
