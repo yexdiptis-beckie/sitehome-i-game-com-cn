@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>188bet 信息索引 · 持续访问与收藏指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background-color: #f6f7fa;
+            color: #1d232b;
+            line-height: 1.6;
+        }
+
+        /* 深色头区 */
+        .hero {
+            background: linear-gradient(145deg, #0b121a 0%, #18222d 100%);
+            color: #e6edf5;
+            padding: 3.2rem 2rem 2.8rem;
+            text-align: center;
+            border-bottom: 3px solid #3f8cff;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            word-break: keep-all;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero .sub {
+            font-size: 1rem;
+            opacity: 0.78;
+            max-width: 620px;
+            margin: 0.5rem auto 1.2rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 0.75rem;
+            color: #bcc9da;
+        }
+
+        .hero .badge {
+            display: inline-block;
+            background: #3f8cff;
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.2rem 1.2rem;
+            border-radius: 20px;
+            letter-spacing: 0.6px;
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 2.2rem 1.6rem 3.5rem;
+        }
+
+        /* 卡片目录感布局 */
+        .index-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.8rem 1.6rem 2rem;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.03), 0 1px 3px rgba(0,0,0,0.04);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #eaedf2;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.06);
+            border-color: #d0d7e2;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.9rem;
+            color: #141b23;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card p {
+            font-size: 0.94rem;
+            color: #2e3948;
+            margin-bottom: 0.75rem;
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card li {
+            padding: 0.3rem 0;
+            font-size: 0.92rem;
+            color: #35404e;
+            border-bottom: 1px dashed #eaeef3;
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        .card li::before {
+            content: "▹";
+            color: #3f8cff;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .card .highlight-link {
+            color: #1e6ef7;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted #b3c9f0;
+        }
+
+        .card .highlight-link:hover {
+            color: #0b4ec0;
+            border-bottom-style: solid;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #ecf3fd;
+            color: #1a5ecc;
+            padding: 0.1rem 0.75rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-left: 0.4rem;
+        }
+
+        /* 提示区 */
+        .tip-area {
+            background: #eef3fa;
+            border-left: 4px solid #3f8cff;
+            border-radius: 16px;
+            padding: 1.5rem 1.8rem;
+            margin: 2.2rem 0 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .tip-area .tip-icon {
+            font-size: 1.8rem;
+            line-height: 1;
+            flex-shrink: 0;
+            color: #1e6ef7;
+        }
+
+        .tip-area .tip-content {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .tip-area .tip-content strong {
+            color: #0b1f34;
+        }
+
+        .tip-area .tip-content p {
+            margin: 0.3rem 0 0.2rem;
+            font-size: 0.95rem;
+        }
+
+        /* 相关信息区 */
+        .related-section {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 2rem 2rem 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            margin-top: 1.2rem;
+        }
+
+        .related-section h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #141b23;
+            letter-spacing: 0.3px;
+        }
+
+        .faq-mini {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.2rem 1.6rem;
+        }
+
+        .faq-item p {
+            font-size: 0.9rem;
+            color: #2c3747;
+        }
+
+        .faq-item .q {
+            font-weight: 600;
+            margin-bottom: 0.15rem;
+            color: #171f2b;
+        }
+
+        .faq-item .a {
+            border-left: 2px solid #dce3ed;
+            padding-left: 0.8rem;
+            color: #384553;
+        }
+
+        .link-sentence {
+            margin: 1.8rem 0 0.2rem;
+            font-size: 0.95rem;
+            background: #f1f5fc;
+            padding: 0.8rem 1.2rem;
+            border-radius: 40px;
+            display: inline-block;
+        }
+
+        .link-sentence a {
+            color: #1e6ef7;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px solid #b9cff5;
+        }
+
+        .link-sentence a:hover {
+            color: #0a4bb8;
+            border-bottom-color: #0a4bb8;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #dce2eb;
+            margin: 2.5rem 0 0.8rem;
+        }
+
+        .footer-note {
+            font-size: 0.82rem;
+            color: #5d6a7c;
+            text-align: center;
+            padding-top: 1rem;
+            border-top: 1px solid #e2e7ef;
+            margin-top: 1.5rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 1.8rem; }
+            .hero { padding: 2.4rem 1.2rem 1.8rem; }
+            .container { padding: 1.5rem 1rem 2.5rem; }
+            .card { padding: 1.5rem 1.2rem; }
+            .tip-area { padding: 1.2rem 1.2rem; flex-wrap: wrap; }
+            .related-section { padding: 1.5rem 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <h1>188bet · 知识库入口</h1>
+        <div class="sub">
+            持续访问 · 收藏提醒 · 信息索引
+        </div>
+        <span class="badge">更新于 2025 · 资源归档</span>
+    </header>
+
+    <main class="container">
+        <!-- 目录卡片网格 -->
+        <div class="index-grid">
+
+            <div class="card">
+                <h3>📁 再次访问路径</h3>
+                <p>如果你之前使用过 <a href="https://chn-188bet.com" class="highlight-link">188bet</a> 但需要重新定位，建议手动保存以下参考：</p>
+                <ul>
+                    <li>主域名始终指向同一服务核心</li>
+                    <li>建议将平台加入浏览器书签</li>
+                    <li>避免通过非官方链接跳转</li>
+                    <li>收藏后可快速调取</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>⭐ 收藏与标签管理</h3>
+                <p>将常用地址整理到专用文件夹，便于定期回顾。</p>
+                <ul>
+                    <li>使用「188bet」作为书签名</li>
+                    <li>搭配标签：体育 / 娱乐 / 信息</li>
+                    <li>可利用浏览器同步功能</li>
+                    <li>每周简单核对地址有效性</li>
+                </ul>
+                <div class="tag">建议</div>
+            </div>
+
+            <div class="card">
+                <h3>📌 持续关注要点</h3>
+                <p>保持关注才能及时获取调整与更新信息。</p>
+                <ul>
+                    <li>界面布局或服务模块可能微调</li>
+                    <li>留意公告区的提示</li>
+                    <li>账户安全设置定期复查</li>
+                    <li>关于 <a href="https://chn-188bet.com" class="highlight-link">188bet</a> 的常见疑问可查阅知识库</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 提示区 -->
+        <div class="tip-area">
+            <div class="tip-icon">🕊️</div>
+            <div class="tip-content">
+                <strong>访问提示</strong>
+                <p>再次访问时建议直接输入已知域名或使用已存书签。如果页面加载异常，可稍后重试，或核对网络环境。平台未授权任何第三方代理，请认准原始地址。</p>
+                <p style="font-size:0.9rem; opacity:0.75; margin-top:0.4rem;">不需要下载额外软件，保持浏览器为最新版本即可获得较好体验。</p>
+            </div>
+        </div>
+
+        <!-- 相关信息区 + FAQ摘要 -->
+        <div class="related-section">
+            <h4>📋 相关信息 · FAQ摘要</h4>
+            <div class="faq-mini">
+                <div class="faq-item">
+                    <p class="q">Q：如何快速回到188bet？</p>
+                    <p class="a">直接使用已收藏的书签，或在地址栏输入保存的完整域名。不要通过搜索引擎随意点击广告。</p>
+                </div>
+                <div class="faq-item">
+                    <p class="q">Q：是否需要重复注册？</p>
+                    <p class="a">已有账户可直接登录。如果长期未使用，建议先尝试找回密码而非重新注册。</p>
+                </div>
+                <div class="faq-item">
+                    <p class="q">Q：收藏后会不会失效？</p>
+                    <p class="a">域名若发生变更，原书签可能失效。可定期访问知识库或留意官方通知渠道获取最新链接。</p>
+                </div>
+                <div class="faq-item">
+                    <p class="q">Q：有哪些功能值得持续关注？</p>
+                    <p class="a">赛事动态、账户设置、活动说明、界面更新等模块会不定期优化。保持登录即可了解。</p>
+                </div>
+            </div>
+
+            <!-- 自然嵌入链接的句子 -->
+            <div class="link-sentence">
+                如果你需要再次定位，可以直接访问 <a href="https://chn-188bet.com">188bet</a> 并核对页面标识。
+            </div>
+        </div>
+
+        <hr>
+        <div class="footer-note">
+            — 知识库页面 · 仅作信息索引 · 内容客观克制 —
+        </div>
+    </main>
+
+</body>
+</html>
